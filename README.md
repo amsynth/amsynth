@@ -90,6 +90,16 @@ sudo apt install autopoint dssi-dev intltool g++ libasound2-dev libcurl4-openssl
 	libxinerama-dev libxrandr-dev pandoc zlib1g-dev
 ```
 
+On openSUSE based systems, the recommended packages may be installed with the
+following command:
+
+```sh
+sudo zypper install gettext-tools dssi-devel intltool gcc-c++ alsa-devel \
+	libcurl-devel freetype2-devel libjack-devel liblo-devel \
+	libpng16-devel libtool libXcursor-devel libXinerama-devel \
+	libXrandr-devel pandoc-cli zlib-devel
+```
+
 ### 2. Prepare the source tree
 
 If using a Git checkout of the source code, first run the `autogen.sh` script
