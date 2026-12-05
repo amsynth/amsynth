@@ -144,7 +144,7 @@ JackOutput::Start	()
 		std::cerr << "cannot activate JACK client\n";
 		return false;
 	}
-	if (Configuration::get().jack_autoconnect) {
+	if (Configuration::get().jack_autoconnect && !getenv("NSM_URL")) {
 		const char **port_names = jack_get_ports(client, nullptr, JACK_DEFAULT_AUDIO_TYPE, JackPortIsPhysical | JackPortIsInput);
 		if (port_names) {
 			jack_connect(client, jack_port_name(l_port), port_names[0]);

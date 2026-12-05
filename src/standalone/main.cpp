@@ -241,9 +241,11 @@ public:
 		sampleRateLabel->setJustificationType(juce::Justification::centredRight);
 		sampleRateLabel->attachToComponent(sampleRateCombo.get(), true);
 
+		bool nsm = getenv("NSM_URL");
 		jackAutoconnect = std::make_unique<juce::ToggleButton>(_("Auto-connect to system outputs"));
-		jackAutoconnect->setToggleState(config.jack_autoconnect, juce::dontSendNotification);
+		jackAutoconnect->setToggleState(config.jack_autoconnect && !nsm, juce::dontSendNotification);
 		jackAutoconnect->onClick = [this] { setEdited(); };
+		jackAutoconnect->setEnabled(!nsm);
 		addAndMakeVisible(jackAutoconnect.get());
 
 		jackAutoconnectLabel = std::make_unique<juce::Label>("", _("JACK"));
