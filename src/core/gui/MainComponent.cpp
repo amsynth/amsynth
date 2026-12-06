@@ -450,10 +450,8 @@ struct MainComponent::Impl : private juce::Timer {
 
 	void populatePresetCombo() {
 		presetCombo_.clear(juce::NotificationType::dontSendNotification);
-		for (const auto &bank : PresetController::getPresetBanks())
-			if (bank.file_path == presetController_->getFilePath())
-				for (int i = 0; i < PresetController::kNumPresets; i++)
-					presetCombo_.addItem(std::to_string(i + 1) + ": " + bank.presets[i].getName(), i + 1);
+		for (int i = 0; i < PresetController::kNumPresets; i++)
+			presetCombo_.addItem(std::to_string(i + 1) + ": " + presetController_->getPreset(i).getName(), i + 1);
 		presetCombo_.setSelectedItemIndex(presetController_->getCurrPresetNumber(),
 										  juce::NotificationType::dontSendNotification);
 		presetCombo_.onChange = [this] {

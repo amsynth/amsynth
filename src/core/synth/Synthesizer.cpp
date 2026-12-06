@@ -116,6 +116,14 @@ void Synthesizer::loadBank(const char *filename)
 {
 	_presetController->loadPresets(filename);
 	_presetController->selectPreset(_presetController->getCurrPresetNumber());
+	propertyStore_[PROP_NAME(preset_name)] = _presetController->getCurrentPreset().getName();
+	propertyStore_.erase(PROP_NAME(preset_bank_name));
+	for (const auto &bank : PresetController::getPresetBanks()) {
+		if (bank.file_path == _presetController->getFilePath()) {
+			propertyStore_[PROP_NAME(preset_bank_name)] = bank.name;
+			break;
+		}
+	}
 }
 
 void Synthesizer::saveBank(const char *filename)
@@ -163,6 +171,8 @@ int Synthesizer::getPresetNumber()
 void Synthesizer::setPresetNumber(int number)
 {
 	_presetController->selectPreset(number);
+	propertyStore_[PROP_NAME(preset_number)] = std::to_string(_presetController->getCurrPresetNumber());
+	propertyStore_[PROP_NAME(preset_name)] = _presetController->getCurrentPreset().getName();
 }
 
 float Synthesizer::getParameterValue(Param parameter)
